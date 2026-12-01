@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 (Brenda Castilho Beauty) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHTEK6B5HQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JHTEK6B5HQ', {
+      send_page_view: true,
+      anonymize_ip: true
+    });
+  </script>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brenda Castilho | Studio Beauty & Nail Academy • Unhas de Alto Padrão, Estética & Cursos Presenciais</title>
@@ -3288,7 +3300,70 @@
           card.style.display = 'none';
         }
       });
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'filter_service_category', {
+          event_category: 'Catalog',
+          service_category: category
+        });
+      }
     }
+
+    // Rastreamento Automático de Conversões & Métricas no Google Analytics 4 (G-JHTEK6B5HQ)
+    document.addEventListener('DOMContentLoaded', function() {
+      document.addEventListener('click', function(e) {
+        const link = e.target.closest('a');
+        if (!link) return;
+        const href = link.getAttribute('href') || '';
+        const label = (link.innerText || link.getAttribute('aria-label') || '').trim();
+        const sectionEl = link.closest('section, header, footer');
+        const sectionId = sectionEl ? (sectionEl.id || sectionEl.tagName.toLowerCase()) : 'floating_cta';
+
+        if (typeof gtag !== 'function') return;
+
+        // 1. Cliques de Agendamento / Contacto via WhatsApp (Conversão de Lead)
+        if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+          const cardTitleEl = link.closest('.service-card, .course-info-card, .combo-card');
+          const itemName = cardTitleEl ? (cardTitleEl.querySelector('h3')?.innerText || label) : label;
+          gtag('event', 'generate_lead', {
+            currency: 'EUR',
+            value: 1,
+            lead_source: 'WhatsApp',
+            section: sectionId,
+            item_name: itemName
+          });
+          gtag('event', 'whatsapp_click', {
+            event_category: 'Conversion',
+            event_label: itemName,
+            section: sectionId
+          });
+        }
+        // 2. Cliques para o Instagram Oficial (@brendacastilho.nails)
+        else if (href.includes('instagram.com')) {
+          gtag('event', 'instagram_click', {
+            event_category: 'Social',
+            event_label: label,
+            section: sectionId
+          });
+        }
+        // 3. Cliques para abrir localização no Google Maps
+        else if (href.includes('google.com/maps')) {
+          gtag('event', 'directions_click', {
+            event_category: 'Local_SEO',
+            event_label: 'Avenida de Roma 49, Lisboa',
+            section: sectionId
+          });
+        }
+        // 4. Navegação interna entre secções (Cursos, Catálogo, Escola, Depilação)
+        else if (href.startsWith('#') && href.length > 1) {
+          gtag('event', 'section_navigation', {
+            event_category: 'Navigation',
+            target_section: href.substring(1),
+            button_text: label
+          });
+        }
+      });
+    });
   </script>
 </body>
 </html>
